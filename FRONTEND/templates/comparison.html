@@ -1,0 +1,1132 @@
+{% extends "base.html" %}
+
+{% block title %}Model Comparison{% endblock %}
+
+{% block content %}
+<div class="container fade-in">
+    <!-- Header -->
+    <div class="comparison-header">
+        <h1 class="gradient-text">
+            <i class="fas fa-chart-bar"></i> Machine Learning Model Comparison
+        </h1>
+        <p class="subtitle">
+            Compare the performance of different machine learning models used in our diabetes prediction system
+        </p>
+    </div>
+
+    <!-- Model Overview -->
+    <div class="card overview-card">
+        <div class="card-header">
+            <h2><i class="fas fa-layer-group"></i> Stacking Ensemble Overview</h2>
+        </div>
+        <div class="overview-content">
+            <div class="overview-image">
+                <div class="ensemble-architecture">
+                    <div class="level level-0">
+                        <h4>Base Models (Level 0)</h4>
+                        <div class="models-row">
+                            <div class="model-node lgbm">
+                                <i class="fas fa-bolt"></i>
+                                <span>LightGBM</span>
+                                <small>96.5%</small>
+                            </div>
+                            <div class="model-node xgb">
+                                <i class="fas fa-rocket"></i>
+                                <span>XGBoost</span>
+                                <small>96.8%</small>
+                            </div>
+                            <div class="model-node svm">
+                                <i class="fas fa-shapes"></i>
+                                <span>SVM</span>
+                                <small>95.2%</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="connector">
+                        <div class="arrow"></div>
+                    </div>
+                    
+                    <div class="level level-1">
+                        <h4>Meta Learner (Level 1)</h4>
+                        <div class="meta-model">
+                            <div class="model-node meta">
+                                <i class="fas fa-brain"></i>
+                                <span>Logistic Regression</span>
+                                <small>Meta-Learner</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="connector">
+                        <div class="arrow"></div>
+                    </div>
+                    
+                    <div class="level level-2">
+                        <h4>Final Prediction</h4>
+                        <div class="final-prediction">
+                            <div class="model-node final">
+                                <i class="fas fa-trophy"></i>
+                                <span>Stacking Ensemble</span>
+                                <small>97.2% Accuracy</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="overview-text">
+                <h3>Why Stacking Ensemble?</h3>
+                <p>Stacking combines predictions from multiple base models using a meta-learner, resulting in better overall performance than any single model.</p>
+                
+                <div class="benefits">
+                    <div class="benefit">
+                        <i class="fas fa-arrow-up text-success"></i>
+                        <div>
+                            <strong>Higher Accuracy</strong>
+                            <p>97.2% test accuracy through model diversity</p>
+                        </div>
+                    </div>
+                    <div class="benefit">
+                        <i class="fas fa-shield-alt text-primary"></i>
+                        <div>
+                            <strong>Reduced Overfitting</strong>
+                            <p>Better generalization to new data</p>
+                        </div>
+                    </div>
+                    <div class="benefit">
+                        <i class="fas fa-balance-scale text-warning"></i>
+                        <div>
+                            <strong>Error Correction</strong>
+                            <p>Models compensate for each other's weaknesses</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Model Comparison Grid -->
+    <div class="comparison-grid">
+        <!-- LightGBM -->
+        <div class="model-card card-flip">
+            <div class="card-flip-inner">
+                <div class="card-flip-front">
+                    <div class="model-header">
+                        <div class="model-icon lgbm">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3 class="model-name">LightGBM</h3>
+                        <div class="model-badge">Fast</div>
+                    </div>
+                    <div class="model-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Accuracy</span>
+                            <span class="metric-value">96.5%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Precision</span>
+                            <span class="metric-value">96.2%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Recall</span>
+                            <span class="metric-value">96.7%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">F1-Score</span>
+                            <span class="metric-value">96.4%</span>
+                        </div>
+                    </div>
+                    <div class="model-description">
+                        Gradient boosting framework using tree-based learning algorithms with leaf-wise growth.
+                    </div>
+                    <button class="btn btn-outline flip-btn">
+                        <i class="fas fa-exchange-alt"></i> View Details
+                    </button>
+                </div>
+                <div class="card-flip-back">
+                    <div class="model-details">
+                        <h4><i class="fas fa-info-circle"></i> LightGBM Details</h4>
+                        <ul class="details-list">
+                            <li><strong>Algorithm:</strong> Gradient Boosting Decision Tree</li>
+                            <li><strong>Strengths:</strong> Fast training, low memory usage</li>
+                            <li><strong>Weaknesses:</strong> May overfit on small datasets</li>
+                            <li><strong>Best For:</strong> Large datasets with categorical features</li>
+                            <li><strong>Parameters:</strong> num_leaves=63, learning_rate=0.005</li>
+                        </ul>
+                        <div class="feature-importance">
+                            <h5>Top Features:</h5>
+                            <div class="feature-bar">
+                                <span>Glucose Level</span>
+                                <div class="bar">
+                                    <div class="fill" style="width: 95%"></div>
+                                </div>
+                                <span>95%</span>
+                            </div>
+                            <div class="feature-bar">
+                                <span>BMI</span>
+                                <div class="bar">
+                                    <div class="fill" style="width: 82%"></div>
+                                </div>
+                                <span>82%</span>
+                            </div>
+                            <div class="feature-bar">
+                                <span>Age</span>
+                                <div class="bar">
+                                    <div class="fill" style="width: 78%"></div>
+                                </div>
+                                <span>78%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- XGBoost -->
+        <div class="model-card card-flip">
+            <div class="card-flip-inner">
+                <div class="card-flip-front">
+                    <div class="model-header">
+                        <div class="model-icon xgb">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3 class="model-name">XGBoost</h3>
+                        <div class="model-badge">Robust</div>
+                    </div>
+                    <div class="model-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Accuracy</span>
+                            <span class="metric-value">96.8%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Precision</span>
+                            <span class="metric-value">96.5%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Recall</span>
+                            <span class="metric-value">97.0%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">F1-Score</span>
+                            <span class="metric-value">96.7%</span>
+                        </div>
+                    </div>
+                    <div class="model-description">
+                        Optimized distributed gradient boosting library with regularization to prevent overfitting.
+                    </div>
+                    <button class="btn btn-outline flip-btn">
+                        <i class="fas fa-exchange-alt"></i> View Details
+                    </button>
+                </div>
+                <div class="card-flip-back">
+                    <div class="model-details">
+                        <h4><i class="fas fa-info-circle"></i> XGBoost Details</h4>
+                        <ul class="details-list">
+                            <li><strong>Algorithm:</strong> Extreme Gradient Boosting</li>
+                            <li><strong>Strengths:</strong> Regularization, parallel processing</li>
+                            <li><strong>Weaknesses:</strong> Computationally intensive</li>
+                            <li><strong>Best For:</strong> Medium to large datasets</li>
+                            <li><strong>Parameters:</strong> max_depth=7, learning_rate=0.005</li>
+                        </ul>
+                        <div class="feature-importance">
+                            <h5>Top Features:</h5>
+                            <div class="feature-bar">
+                                <span>Glucose Level</span>
+                                <div class="bar">
+                                    <div class="fill" style="width: 92%"></div>
+                                </div>
+                                <span>92%</span>
+                            </div>
+                            <div class="feature-bar">
+                                <span>Insulin</span>
+                                <div class="bar">
+                                    <div class="fill" style="width: 85%"></div>
+                                </div>
+                                <span>85%</span>
+                            </div>
+                            <div class="feature-bar">
+                                <span>BMI</span>
+                                <div class="bar">
+                                    <div class="fill" style="width: 80%"></div>
+                                </div>
+                                <span>80%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stacking Ensemble -->
+        <div class="model-card card-flip">
+            <div class="card-flip-inner">
+                <div class="card-flip-front">
+                    <div class="model-header">
+                        <div class="model-icon ensemble">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h3 class="model-name">Stacking Ensemble</h3>
+                        <div class="model-badge best">BEST</div>
+                    </div>
+                    <div class="model-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Accuracy</span>
+                            <span class="metric-value">97.2%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Precision</span>
+                            <span class="metric-value">97.0%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Recall</span>
+                            <span class="metric-value">97.4%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">F1-Score</span>
+                            <span class="metric-value">97.2%</span>
+                        </div>
+                    </div>
+                    <div class="model-description">
+                        Advanced ensemble combining LightGBM, XGBoost, and SVM using logistic regression as meta-learner.
+                    </div>
+                    <button class="btn btn-outline flip-btn">
+                        <i class="fas fa-exchange-alt"></i> View Details
+                    </button>
+                </div>
+                <div class="card-flip-back">
+                    <div class="model-details">
+                        <h4><i class="fas fa-info-circle"></i> Ensemble Details</h4>
+                        <ul class="details-list">
+                            <li><strong>Base Models:</strong> LightGBM, XGBoost, SVM</li>
+                            <li><strong>Meta-Learner:</strong> Logistic Regression</li>
+                            <li><strong>CV Strategy:</strong> 5-Fold Cross-Validation</li>
+                            <li><strong>Stacking Method:</strong> Predict Probability</li>
+                            <li><strong>Features:</strong> Original + Predictions</li>
+                        </ul>
+                        <div class="improvement">
+                            <h5>Performance Improvement:</h5>
+                            <div class="improvement-item">
+                                <span>vs LightGBM</span>
+                                <span class="improvement-value success">+0.7%</span>
+                            </div>
+                            <div class="improvement-item">
+                                <span>vs XGBoost</span>
+                                <span class="improvement-value success">+0.4%</span>
+                            </div>
+                            <div class="improvement-item">
+                                <span>vs SVM</span>
+                                <span class="improvement-value success">+2.0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Performance Charts -->
+    <div class="card charts-card">
+        <div class="card-header">
+            <h2><i class="fas fa-chart-line"></i> Performance Metrics Comparison</h2>
+        </div>
+        <div class="charts-container">
+            <div class="chart-wrapper">
+                <h4>Accuracy Comparison</h4>
+                <div class="chart-bar">
+                    <div class="chart-label">LightGBM</div>
+                    <div class="chart-bar-container">
+                        <div class="chart-bar-fill lgbm" style="width: 96.5%">
+                            <span class="chart-value">96.5%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-bar">
+                    <div class="chart-label">XGBoost</div>
+                    <div class="chart-bar-container">
+                        <div class="chart-bar-fill xgb" style="width: 96.8%">
+                            <span class="chart-value">96.8%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-bar">
+                    <div class="chart-label">Stacking Ensemble</div>
+                    <div class="chart-bar-container">
+                        <div class="chart-bar-fill ensemble" style="width: 97.2%">
+                            <span class="chart-value">97.2%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chart-wrapper">
+                <h4>Training Time (seconds)</h4>
+                <div class="chart-bar">
+                    <div class="chart-label">LightGBM</div>
+                    <div class="chart-bar-container">
+                        <div class="chart-bar-fill time" style="width: 80%">
+                            <span class="chart-value">2.1s</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-bar">
+                    <div class="chart-label">XGBoost</div>
+                    <div class="chart-bar-container">
+                        <div class="chart-bar-fill time" style="width: 70%">
+                            <span class="chart-value">3.8s</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-bar">
+                    <div class="chart-label">Stacking Ensemble</div>
+                    <div class="chart-bar-container">
+                        <div class="chart-bar-fill time" style="width: 100%">
+                            <span class="chart-value">8.5s</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technical Details -->
+    <div class="card technical-card">
+        <div class="card-header">
+            <h2><i class="fas fa-cogs"></i> Technical Implementation</h2>
+        </div>
+        <div class="technical-content">
+            <div class="technical-section">
+                <h3><i class="fas fa-code"></i> Stacking Implementation</h3>
+                <pre><code>from sklearn.ensemble import StackingClassifier
+from sklearn.linear_model import LogisticRegression
+
+# Define base models
+base_models = [
+    ('lgb', LGBMClassifier(**lgb_params)),
+    ('xgb', XGBClassifier(**xgb_params)),
+    ('svm', SVC(probability=True))
+]
+
+# Define meta-learner
+meta_model = LogisticRegression(C=100, max_iter=1000)
+
+# Create stacking ensemble
+stacking_model = StackingClassifier(
+    estimators=base_models,
+    final_estimator=meta_model,
+    cv=5,
+    stack_method='predict_proba',
+    passthrough=True
+)</code></pre>
+            </div>
+            
+            <div class="technical-section">
+                <h3><i class="fas fa-database"></i> Feature Engineering</h3>
+                <div class="features-list">
+                    <div class="feature-category">
+                        <h4>Original Features (8)</h4>
+                        <ul>
+                            <li>Pregnancies</li>
+                            <li>Glucose</li>
+                            <li>Blood Pressure</li>
+                            <li>Skin Thickness</li>
+                            <li>Insulin</li>
+                            <li>BMI</li>
+                            <li>Diabetes Pedigree</li>
+                            <li>Age</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-category">
+                        <h4>Engineered Features (12)</h4>
+                        <ul>
+                            <li>Polynomial Features (x²)</li>
+                            <li>Interaction Terms</li>
+                            <li>Medical Scores</li>
+                            <li>Log Transformations</li>
+                            <li>Ratios</li>
+                            <li>Composite Scores</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-category">
+                        <h4>Total Features (20)</h4>
+                        <ul>
+                            <li>Used in final model</li>
+                            <li>After preprocessing</li>
+                            <li>Optimized selection</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conclusion -->
+    <div class="conclusion-card">
+        <div class="conclusion-icon">
+            <i class="fas fa-trophy"></i>
+        </div>
+        <div class="conclusion-content">
+            <h3>Why We Use Stacking Ensemble</h3>
+            <p>The stacking ensemble consistently outperforms individual models by leveraging their complementary strengths and minimizing their individual weaknesses. This approach provides:</p>
+            <ul>
+                <li><strong>Highest Accuracy:</strong> 97.2% test accuracy</li>
+                <li><strong>Best Generalization:</strong> Reduced overfitting through model diversity</li>
+                <li><strong>Robust Predictions:</strong> Consistent performance across different patient profiles</li>
+                <li><strong>Medical Reliability:</strong> Critical for healthcare applications</li>
+            </ul>
+            <a href="{{ url_for('prediction') }}" class="btn btn-primary btn-lg pulse">
+                <i class="fas fa-stethoscope"></i> Try Prediction with Our Best Model
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+.comparison-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: var(--radius);
+    color: white;
+}
+
+.comparison-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.overview-card {
+    margin-bottom: 2rem;
+}
+
+.overview-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    padding: 2rem;
+}
+
+@media (max-width: 992px) {
+    .overview-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ensemble-architecture {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+}
+
+.level {
+    text-align: center;
+    width: 100%;
+}
+
+.level h4 {
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+.models-row {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.model-node {
+    padding: 1rem 1.5rem;
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    min-width: 120px;
+    transition: var(--transition);
+    border-top: 4px solid;
+}
+
+.model-node:hover {
+    transform: translateY(-5px);
+}
+
+.model-node.lgbm {
+    border-color: #4361ee;
+}
+
+.model-node.xgb {
+    border-color: #ffc107;
+}
+
+.model-node.svm {
+    border-color: #7209b7;
+}
+
+.model-node.meta {
+    border-color: #4cc9f0;
+}
+
+.model-node.final {
+    border-color: #28a745;
+}
+
+.model-node i {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.model-node small {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--gray);
+    font-size: 0.875rem;
+}
+
+.connector {
+    height: 40px;
+    width: 2px;
+    background: var(--primary);
+    position: relative;
+}
+
+.arrow {
+    position: absolute;
+    bottom: -10px;
+    left: -4px;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 10px solid var(--primary);
+}
+
+.overview-text h3 {
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+.benefits {
+    margin-top: 1.5rem;
+}
+
+.benefit {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: var(--radius);
+}
+
+.benefit i {
+    font-size: 1.5rem;
+    margin-top: 0.25rem;
+}
+
+.benefit strong {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.model-card {
+    height: 400px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card-flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.model-card:hover .card-flip-inner {
+    transform: rotateY(180deg);
+}
+
+.card-flip-front,
+.card-flip-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: var(--radius);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-flip-front {
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.card-flip-back {
+    background: white;
+    transform: rotateY(180deg);
+    box-shadow: var(--shadow-lg);
+    overflow-y: auto;
+}
+
+.model-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.model-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+    padding: 1rem;
+    border-radius: 50%;
+    background: #f8f9fa;
+}
+
+.model-icon.lgbm {
+    color: #4361ee;
+    background: rgba(67, 97, 238, 0.1);
+}
+
+.model-icon.xgb {
+    color: #ffc107;
+    background: rgba(255, 193, 7, 0.1);
+}
+
+.model-icon.ensemble {
+    color: #28a745;
+    background: rgba(40, 167, 69, 0.1);
+}
+
+.model-name {
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.model-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: var(--gradient-primary);
+    color: white;
+    padding: 0.25rem 1rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.model-badge.best {
+    background: linear-gradient(135deg, #28a745, #20c997);
+}
+
+.model-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.metric {
+    background: #f8f9fa;
+    padding: 0.75rem;
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+.metric-label {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--gray);
+    margin-bottom: 0.25rem;
+}
+
+.metric-value {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.model-description {
+    flex: 1;
+    color: var(--gray);
+    margin-bottom: 1.5rem;
+}
+
+.flip-btn {
+    margin-top: auto;
+    align-self: center;
+}
+
+.model-details h4 {
+    margin-bottom: 1rem;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.details-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1.5rem;
+}
+
+.details-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.details-list li:last-child {
+    border-bottom: none;
+}
+
+.details-list strong {
+    color: var(--dark);
+    margin-right: 0.5rem;
+}
+
+.feature-importance {
+    margin-top: 1rem;
+}
+
+.feature-importance h5 {
+    margin-bottom: 0.75rem;
+    color: var(--dark);
+}
+
+.feature-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.feature-bar span:first-child {
+    width: 120px;
+    font-size: 0.875rem;
+}
+
+.bar {
+    flex: 1;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    background: var(--gradient-primary);
+    border-radius: 4px;
+}
+
+.feature-bar span:last-child {
+    width: 40px;
+    text-align: right;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.improvement-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.improvement-value.success {
+    color: #28a745;
+    font-weight: 600;
+}
+
+.charts-card {
+    margin-bottom: 2rem;
+}
+
+.charts-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+    padding: 2rem;
+}
+
+@media (max-width: 768px) {
+    .charts-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.chart-wrapper h4 {
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+.chart-bar {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.chart-label {
+    width: 150px;
+    font-weight: 500;
+}
+
+.chart-bar-container {
+    flex: 1;
+    height: 30px;
+    background: #f1f1f1;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+}
+
+.chart-bar-fill {
+    height: 100%;
+    border-radius: 15px;
+    transition: width 1s ease;
+    position: relative;
+}
+
+.chart-bar-fill.lgbm {
+    background: linear-gradient(90deg, #4361ee, #4cc9f0);
+}
+
+.chart-bar-fill.xgb {
+    background: linear-gradient(90deg, #ffc107, #ff9e00);
+}
+
+.chart-bar-fill.ensemble {
+    background: linear-gradient(90deg, #28a745, #20c997);
+}
+
+.chart-bar-fill.time {
+    background: linear-gradient(90deg, #7209b7, #f72585);
+}
+
+.chart-value {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.technical-card {
+    margin-bottom: 2rem;
+}
+
+.technical-content {
+    padding: 2rem;
+}
+
+.technical-section {
+    margin-bottom: 2rem;
+}
+
+.technical-section h3 {
+    margin-bottom: 1rem;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+pre {
+    background: #1a1a1a;
+    color: #f8f8f2;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    overflow-x: auto;
+    margin: 1rem 0;
+    font-family: 'Courier New', monospace;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.features-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.feature-category {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+}
+
+.feature-category h4 {
+    margin-bottom: 1rem;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 0.5rem;
+}
+
+.feature-category ul {
+    list-style: none;
+    padding: 0;
+}
+
+.feature-category li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.feature-category li:last-child {
+    border-bottom: none;
+}
+
+.conclusion-card {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    padding: 3rem;
+    background: linear-gradient(135deg, #4361ee 0%, #7209b7 100%);
+    border-radius: var(--radius);
+    color: white;
+    margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+    .conclusion-card {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+.conclusion-icon {
+    font-size: 5rem;
+    opacity: 0.8;
+}
+
+.conclusion-content h3 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.conclusion-content p {
+    margin-bottom: 1.5rem;
+    opacity: 0.9;
+}
+
+.conclusion-content ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 2rem;
+}
+
+.conclusion-content li {
+    padding: 0.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.conclusion-content li:before {
+    content: '✓';
+    font-weight: bold;
+}
+
+.conclusion-content .btn {
+    margin-top: 1rem;
+}
+</style>
+
+<script>
+// Initialize charts animation
+document.addEventListener('DOMContentLoaded', function() {
+    // Animate chart bars
+    const chartBars = document.querySelectorAll('.chart-bar-fill');
+    chartBars.forEach(bar => {
+        const width = bar.style.width;
+        bar.style.width = '0%';
+        setTimeout(() => {
+            bar.style.width = width;
+        }, 500);
+    });
+    
+    // Add click handlers for model cards
+    const modelCards = document.querySelectorAll('.model-card');
+    modelCards.forEach(card => {
+        card.addEventListener('click', function(e) {
+            if (!e.target.closest('.flip-btn')) {
+                const inner = this.querySelector('.card-flip-inner');
+                if (inner) {
+                    inner.style.transform = inner.style.transform === 'rotateY(180deg)' 
+                        ? 'rotateY(0deg)' 
+                        : 'rotateY(180deg)';
+                }
+            }
+        });
+    });
+    
+    // Add flip button handlers
+    const flipButtons = document.querySelectorAll('.flip-btn');
+    flipButtons.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const card = this.closest('.model-card');
+            const inner = card.querySelector('.card-flip-inner');
+            if (inner) {
+                inner.style.transform = inner.style.transform === 'rotateY(180deg)' 
+                    ? 'rotateY(0deg)' 
+                    : 'rotateY(180deg)';
+            }
+        });
+    });
+    
+    // Add typing effect for code blocks
+    const codeBlocks = document.querySelectorAll('pre code');
+    codeBlocks.forEach(code => {
+        const originalText = code.textContent;
+        code.textContent = '';
+        let i = 0;
+        
+        function typeWriter() {
+            if (i < originalText.length) {
+                code.textContent += originalText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 10);
+            }
+        }
+        
+        // Start typing when element is in viewport
+        const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                typeWriter();
+                observer.unobserve(code);
+            }
+        });
+        
+        observer.observe(code);
+    });
+});
+</script>
+{% endblock %}

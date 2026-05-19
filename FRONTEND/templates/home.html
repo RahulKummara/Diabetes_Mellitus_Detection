@@ -1,0 +1,402 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container fade-in">
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title gradient-text">
+                <i class="fas fa-brain"></i> Welcome to Your Health Dashboard
+            </h1>
+            <p class="hero-subtitle">
+                Monitor your health, track predictions, and stay informed about diabetes risk factors.
+            </p>
+        </div>
+        <div class="hero-image float">
+            <i class="fas fa-chart-line"></i>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="stats-grid">
+        <div class="stat-card hover-lift">
+            <div class="stat-icon">
+                <i class="fas fa-heartbeat"></i>
+            </div>
+            <div class="stat-value" id="total-predictions">0</div>
+            <div class="stat-label">Total Predictions</div>
+        </div>
+        
+        <div class="stat-card hover-lift">
+            <div class="stat-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="stat-value" id="low-risk-count">0</div>
+            <div class="stat-label">Low Risk Results</div>
+        </div>
+        
+        <div class="stat-card hover-lift">
+            <div class="stat-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="stat-value" id="high-risk-count">0</div>
+            <div class="stat-label">High Risk Results</div>
+        </div>
+        
+        <div class="stat-card hover-lift">
+            <div class="stat-icon">
+                <i class="fas fa-percentage"></i>
+            </div>
+            <div class="stat-value" id="avg-probability">0%</div>
+            <div class="stat-label">Average Probability</div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">
+                <i class="fas fa-bolt"></i> Quick Actions
+            </h2>
+        </div>
+        <div class="quick-actions">
+            <a href="{{ url_for('prediction') }}" class="btn btn-primary btn-lg pulse">
+                <i class="fas fa-stethoscope"></i> New Prediction
+            </a>
+            <a href="{{ url_for('comparison') }}" class="btn btn-secondary btn-lg">
+                <i class="fas fa-chart-bar"></i> View Models
+            </a>
+            <a href="#history" class="btn btn-info btn-lg">
+                <i class="fas fa-history"></i> View History
+            </a>
+        </div>
+    </div>
+
+    <!-- Prediction Form Card -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">
+                <i class="fas fa-vial"></i> Diabetes Risk Assessment
+            </h2>
+        </div>
+        
+        <form class="prediction-form" id="predictionForm">
+            <!-- Row 1 -->
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-baby"></i> Pregnancies
+                </label>
+                <div class="input-group">
+                    <span class="input-icon"><i class="fas fa-hashtag"></i></span>
+                    <input type="number" name="pregnancies" class="form-control input-with-icon" 
+                           min="0" max="20" step="1" required 
+                           placeholder="Number of pregnancies">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-tint"></i> Glucose Level
+                </label>
+                <div class="input-group">
+                    <span class="input-icon"><i class="fas fa-heartbeat"></i></span>
+                    <input type="number" name="glucose" class="form-control input-with-icon" 
+                           min="0" max="300" step="0.1" required 
+                           placeholder="Glucose in mg/dL">
+                </div>
+            </div>
+            
+            <!-- Row 2 -->
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-heart"></i> Blood Pressure
+                </label>
+                <div class="input-group">
+                    <span class="input-icon"><i class="fas fa-stethoscope"></i></span>
+                    <input type="number" name="blood_pressure" class="form-control input-with-icon" 
+                           min="0" max="150" step="1" required 
+                           placeholder="Blood pressure in mmHg">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-ruler-vertical"></i> Skin Thickness
+                </label>
+                <div class="input-group">
+                    <span class="input-icon"><i class="fas fa-ruler"></i></span>
+                    <input type="number" name="skin_thickness" class="form-control input-with-icon" 
+                           min="0" max="100" step="0.1" required 
+                           placeholder="Skin thickness in mm">
+                </div>
+            </div>
+            
+            <!-- Row 3 -->
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-syringe"></i> Insulin Level
+                </label>
+                <div class="input-group">
+                    <span class="input-icon"><i class="fas fa-prescription-bottle"></i></span>
+                    <input type="number" name="insulin" class="form-control input-with-icon" 
+                           min="0" max="900" step="0.1" required 
+                           placeholder="Insulin in mu U/ml">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-weight"></i> BMI
+                </label>
+                <div class="input-group">
+                    <span class="input-icon"><i class="fas fa-user-md"></i></span>
+                    <input type="number" name="bmi" class="form-control input-with-icon" 
+                           min="0" max="70" step="0.1" required 
+                           placeholder="Body Mass Index">
+                </div>
+            </div>
+            
+            <!-- Row 4 -->
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-dna"></i> Diabetes Pedigree
+                </label>
+                <div class="input-group">
+                    <span class="input-icon"><i class="fas fa-family"></i></span>
+                    <input type="number" name="dpf" class="form-control input-with-icon" 
+                           min="0" max="3" step="0.001" required 
+                           placeholder="Family history score">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-birthday-cake"></i> Age
+                </label>
+                <div class="input-group">
+                    <span class="input-icon"><i class="fas fa-calendar"></i></span>
+                    <input type="number" name="age" class="form-control input-with-icon" 
+                           min="0" max="120" step="1" required 
+                           placeholder="Age in years">
+                </div>
+            </div>
+            
+            <div class="form-group full-width">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="fas fa-bolt"></i> Analyze Diabetes Risk
+                </button>
+                <button type="reset" class="btn btn-secondary">
+                    <i class="fas fa-redo"></i> Clear Form
+                </button>
+            </div>
+        </form>
+        
+        <div id="resultContainer" class="result-container" style="display: none;">
+            <!-- Results will be displayed here -->
+        </div>
+    </div>
+
+    <!-- Recent Predictions -->
+    <div class="card" id="history">
+        <div class="card-header">
+            <h2 class="card-title">
+                <i class="fas fa-history"></i> Recent Predictions
+            </h2>
+        </div>
+        <div class="table-container">
+            <table class="table history-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Prediction</th>
+                        <th>Probability</th>
+                        <th>Glucose</th>
+                        <th>BMI</th>
+                        <th>Age</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- History will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+.hero-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 3rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    animation: fadeIn 1s ease;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.hero-image {
+    font-size: 8rem;
+    opacity: 0.8;
+}
+
+.quick-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+</style>
+
+<script>
+// Load dashboard statistics
+async function loadDashboardStats() {
+    try {
+        const response = await fetch('/prediction-history');
+        const history = await response.json();
+        
+        if (response.ok) {
+            updateDashboardStats(history);
+        }
+    } catch (error) {
+        console.error('Error loading dashboard stats:', error);
+    }
+}
+
+function updateDashboardStats(history) {
+    const total = history.length;
+    const lowRisk = history.filter(item => item.prediction === 'Non-Diabetic').length;
+    const highRisk = history.filter(item => item.prediction === 'Diabetic').length;
+    const avgProbability = history.reduce((sum, item) => {
+        return sum + parseFloat(item.probability);
+    }, 0) / total;
+    
+    // Animate counters
+    animateCounter(document.getElementById('total-predictions'), total, 1000);
+    animateCounter(document.getElementById('low-risk-count'), lowRisk, 1000);
+    animateCounter(document.getElementById('high-risk-count'), highRisk, 1000);
+    
+    const avgElement = document.getElementById('avg-probability');
+    animateCounter(avgElement, avgProbability || 0, 1000);
+}
+
+// Initialize dashboard
+document.addEventListener('DOMContentLoaded', () => {
+    loadDashboardStats();
+    
+    // Set up prediction form
+    const form = document.getElementById('predictionForm');
+    const resultContainer = document.getElementById('resultContainer');
+    
+    if (form) {
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Show loading
+            resultContainer.innerHTML = `
+                <div class="loading-spinner"></div>
+                <p class="text-center mt-3">Analyzing your health data...</p>
+            `;
+            resultContainer.style.display = 'block';
+            resultContainer.scrollIntoView({ behavior: 'smooth' });
+            
+            const formData = new FormData(form);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+            
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    // Display result in resultContainer
+                    displayResultInContainer(result, resultContainer);
+                    // Reload stats
+                    loadDashboardStats();
+                } else {
+                    throw new Error(result.error || 'Prediction failed');
+                }
+            } catch (error) {
+                resultContainer.innerHTML = `
+                    <div class="text-center">
+                        <i class="fas fa-times-circle fa-3x text-danger mb-3"></i>
+                        <h3>Error</h3>
+                        <p>${error.message}</p>
+                        <button class="btn btn-primary mt-3" onclick="this.closest('.result-container').style.display='none'">
+                            Try Again
+                        </button>
+                    </div>
+                `;
+            }
+        });
+    }
+});
+
+function displayResultInContainer(result, container) {
+    const isDiabetic = result.prediction === 'Diabetic';
+    
+    container.className = `result-container ${isDiabetic ? 'result-diabetic' : 'result-non-diabetic'}`;
+    container.innerHTML = `
+        <div class="result-icon">
+            <i class="fas ${isDiabetic ? 'fa-exclamation-triangle' : 'fa-check-circle'} fa-4x"></i>
+        </div>
+        <div class="result-text">${result.prediction}</div>
+        <div class="result-probability" id="probability-counter">0%</div>
+        <div class="result-confidence">Confidence: ${result.confidence}</div>
+        
+        ${result.risk_factors && result.risk_factors.length > 0 ? `
+            <div class="risk-factors mt-4">
+                <h5>Risk Factors Detected:</h5>
+                ${result.risk_factors.map(factor => `
+                    <div class="risk-factor ${factor.includes('High') ? 'risk-high' : factor.includes('Elevated') ? 'risk-medium' : 'risk-low'}">
+                        <i class="fas ${factor.includes('High') ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i>
+                        <span>${factor}</span>
+                    </div>
+                `).join('')}
+            </div>
+        ` : ''}
+        
+        <div class="mt-4">
+            <button class="btn btn-light" onclick="location.reload()">
+                <i class="fas fa-redo"></i> Make Another Prediction
+            </button>
+        </div>
+    `;
+    container.style.display = 'block';
+    
+    // Animate the probability counter
+    const counterElement = document.getElementById('probability-counter');
+    animateCounter(counterElement, result.probability);
+}
+</script>
+{% endblock %}

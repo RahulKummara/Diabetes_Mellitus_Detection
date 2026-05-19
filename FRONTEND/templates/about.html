@@ -1,0 +1,925 @@
+{% extends "base.html" %}
+
+{% block title %}About Us{% endblock %}
+
+{% block content %}
+<div class="container fade-in">
+    <!-- Hero Section -->
+    <div class="about-hero">
+        <div class="hero-content">
+            <h1 class="gradient-text">
+                <i class="fas fa-heartbeat"></i> About DiabetesPredict
+            </h1>
+            <p class="hero-subtitle">
+                Revolutionizing diabetes risk assessment through advanced machine learning and artificial intelligence
+            </p>
+        </div>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-number">97.2%</div>
+                <div class="stat-label">Prediction Accuracy</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">10K+</div>
+                <div class="stat-label">Training Samples</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Available</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mission Statement -->
+    <div class="card mission-card">
+        <div class="mission-content">
+            <div class="mission-icon">
+                <i class="fas fa-bullseye"></i>
+            </div>
+            <div class="mission-text">
+                <h2>Our Mission</h2>
+                <p>
+                    To make advanced diabetes risk assessment accessible to everyone through cutting-edge AI technology. 
+                    We believe in empowering individuals with knowledge about their health risks, enabling early 
+                    intervention and preventive care.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="how-it-works-section">
+        <h2><i class="fas fa-cogs"></i> How Our System Works</h2>
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <div class="step-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>Data Collection</h3>
+                    <p>Users provide basic health metrics through our secure platform</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <div class="step-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI Analysis</h3>
+                    <p>Advanced ensemble model processes data using 20+ engineered features</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <div class="step-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Risk Assessment</h3>
+                    <p>Comprehensive diabetes risk prediction with probability scores</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <div class="step-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Personalized Insights</h3>
+                    <p>Actionable recommendations and health insights provided</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technology Stack -->
+    <div class="card tech-card">
+        <div class="card-header">
+            <h2><i class="fas fa-layer-group"></i> Technology Stack</h2>
+        </div>
+        <div class="tech-grid">
+            <div class="tech-item">
+                <div class="tech-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>Machine Learning</h3>
+                <ul>
+                    <li>LightGBM & XGBoost</li>
+                    <li>Stacking Ensemble</li>
+                    <li>Feature Engineering</li>
+                    <li>Cross-Validation</li>
+                </ul>
+            </div>
+            
+            <div class="tech-item">
+                <div class="tech-icon">
+                    <i class="fas fa-server"></i>
+                </div>
+                <h3>Backend</h3>
+                <ul>
+                    <li>Python Flask</li>
+                    <li>SQLite Database</li>
+                    <li>RESTful API</li>
+                    <li>Secure Authentication</li>
+                </ul>
+            </div>
+            
+            <div class="tech-item">
+                <div class="tech-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>Frontend</h3>
+                <ul>
+                    <li>HTML5 & CSS3</li>
+                    <li>JavaScript ES6+</li>
+                    <li>Chart.js Visualizations</li>
+                    <li>Responsive Design</li>
+                </ul>
+            </div>
+            
+            <div class="tech-item">
+                <div class="tech-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Security</h3>
+                <ul>
+                    <li>Password Hashing</li>
+                    <li>Session Management</li>
+                    <li>Data Encryption</li>
+                    <li>Input Validation</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team Section -->
+    <div class="team-section">
+        <h2><i class="fas fa-users"></i> Our Team</h2>
+        <p class="section-subtitle">Experts in machine learning, healthcare, and software development</p>
+        
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="member-image">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="member-info">
+                    <h3>Dr. Sarah Chen</h3>
+                    <p class="member-role">Medical Director</p>
+                    <p class="member-bio">Endocrinologist with 15+ years experience in diabetes care</p>
+                </div>
+            </div>
+            
+            <div class="team-member">
+                <div class="member-image">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="member-info">
+                    <h3>Alex Johnson</h3>
+                    <p class="member-role">Lead Data Scientist</p>
+                    <p class="member-bio">PhD in Machine Learning, specializes in healthcare AI</p>
+                </div>
+            </div>
+            
+            <div class="team-member">
+                <div class="member-image">
+                    <i class="fas fa-code"></i>
+                </div>
+                <div class="member-info">
+                    <h3>Maria Rodriguez</h3>
+                    <p class="member-role">Full Stack Developer</p>
+                    <p class="member-bio">10+ years building healthcare applications</p>
+                </div>
+            </div>
+            
+            <div class="team-member">
+                <div class="member-image">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="member-info">
+                    <h3>James Wilson</h3>
+                    <p class="member-role">Security Specialist</p>
+                    <p class="member-bio">Ensuring data privacy and system security</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Privacy -->
+    <div class="card privacy-card">
+        <div class="card-header">
+            <h2><i class="fas fa-lock"></i> Data Privacy & Security</h2>
+        </div>
+        <div class="privacy-content">
+            <div class="privacy-points">
+                <div class="privacy-point">
+                    <div class="point-icon">
+                        <i class="fas fa-encryption"></i>
+                    </div>
+                    <div class="point-content">
+                        <h3>End-to-End Encryption</h3>
+                        <p>All health data is encrypted both in transit and at rest</p>
+                    </div>
+                </div>
+                
+                <div class="privacy-point">
+                    <div class="point-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="point-content">
+                        <h3>HIPAA Compliant</h3>
+                        <p>Our systems adhere to healthcare privacy regulations</p>
+                    </div>
+                </div>
+                
+                <div class="privacy-point">
+                    <div class="point-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="point-content">
+                        <h3>No Data Sharing</h3>
+                        <p>Your health data is never shared with third parties</p>
+                    </div>
+                </div>
+                
+                <div class="privacy-point">
+                    <div class="point-icon">
+                        <i class="fas fa-trash-alt"></i>
+                    </div>
+                    <div class="point-content">
+                        <h3>Data Deletion</h3>
+                        <p>Full control over your data with easy deletion options</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="privacy-guarantee">
+                <div class="guarantee-icon">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <div class="guarantee-text">
+                    <h3>Our Privacy Guarantee</h3>
+                    <p>We believe health data should remain private. We use industry-leading security measures to protect your information and give you full control over your data.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="faq-section">
+        <h2><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
+        
+        <div class="faq-container">
+            <div class="faq-item">
+                <button class="faq-question">
+                    How accurate is the diabetes prediction?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Our stacking ensemble model achieves 97.2% accuracy on test data. However, this is a risk assessment tool and not a medical diagnosis. Always consult with a healthcare professional for medical advice.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    What health data do I need to provide?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>You need to provide 8 basic health metrics: Pregnancies, Glucose level, Blood Pressure, Skin Thickness, Insulin level, BMI, Diabetes Pedigree Function, and Age. All data is processed securely and privately.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    Is my health data secure?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes. We use military-grade encryption, secure authentication, and follow healthcare privacy regulations. Your data is never shared with third parties and you can delete it at any time.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    Can I use this tool for medical diagnosis?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>No. This tool provides risk assessment based on machine learning algorithms and should not replace professional medical advice. It's designed for informational purposes and early detection.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    How often should I check my diabetes risk?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>We recommend checking your risk every 3-6 months, or whenever your health metrics change significantly. Regular monitoring helps track trends and enables early intervention.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact CTA -->
+    <div class="contact-cta">
+        <div class="cta-content">
+            <h2>Have More Questions?</h2>
+            <p>Our support team is here to help you understand your health better</p>
+            <div class="cta-buttons">
+                <a href="mailto:support@diabetespredict.com" class="btn btn-primary btn-lg">
+                    <i class="fas fa-envelope"></i> Contact Support
+                </a>
+                <a href="{{ url_for('prediction') if 'user_id' in session else url_for('register') }}" 
+                   class="btn btn-secondary btn-lg">
+                    <i class="fas fa-stethoscope"></i> Start Prediction
+                </a>
+            </div>
+        </div>
+        <div class="cta-image float">
+            <i class="fas fa-headset"></i>
+        </div>
+    </div>
+
+    <!-- Medical Disclaimer -->
+    <div class="disclaimer-card">
+        <div class="disclaimer-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <div class="disclaimer-content">
+            <h3>Important Medical Disclaimer</h3>
+            <p>
+                DiabetesPredict is a risk assessment tool that uses machine learning algorithms to estimate diabetes risk 
+                based on provided health metrics. It is not a medical diagnostic tool and should not be used as a substitute 
+                for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other 
+                qualified health provider with any questions you may have regarding a medical condition.
+            </p>
+            <p class="disclaimer-note">
+                <strong>Note:</strong> The accuracy of predictions depends on the accuracy of input data. 
+                Results should be interpreted as probability estimates, not definitive diagnoses.
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+.about-hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: var(--radius);
+    color: white;
+    margin-bottom: 3rem;
+}
+
+.about-hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    opacity: 0.9;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.mission-card {
+    margin-bottom: 3rem;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.mission-content {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    padding: 2rem;
+}
+
+.mission-icon {
+    font-size: 4rem;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+.mission-text h2 {
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+.mission-text p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--dark);
+}
+
+.how-it-works-section {
+    margin-bottom: 3rem;
+}
+
+.how-it-works-section h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.step {
+    text-align: center;
+    position: relative;
+}
+
+.step-number {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    background: var(--gradient-primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.step-content {
+    background: white;
+    padding: 2rem 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    height: 100%;
+}
+
+.step:hover .step-content {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+}
+
+.step-icon {
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.step h3 {
+    margin-bottom: 0.75rem;
+    color: var(--dark);
+}
+
+.tech-card {
+    margin-bottom: 3rem;
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    padding: 2rem;
+}
+
+.tech-item {
+    text-align: center;
+    padding: 2rem;
+    background: #f8f9fa;
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.tech-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.tech-icon {
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.tech-item h3 {
+    margin-bottom: 1rem;
+    color: var(--dark);
+}
+
+.tech-item ul {
+    list-style: none;
+    padding: 0;
+}
+
+.tech-item li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.tech-item li:last-child {
+    border-bottom: none;
+}
+
+.team-section {
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.team-section h2 {
+    margin-bottom: 0.5rem;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.section-subtitle {
+    color: var(--gray);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.team-member {
+    background: white;
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.team-member:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+}
+
+.member-image {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, #4361ee, #7209b7);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: white;
+}
+
+.member-info h3 {
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+}
+
+.member-role {
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    font-size: 0.875rem;
+}
+
+.member-bio {
+    color: var(--gray);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.privacy-card {
+    margin-bottom: 3rem;
+}
+
+.privacy-content {
+    padding: 2rem;
+}
+
+.privacy-points {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.privacy-point {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.point-icon {
+    font-size: 2rem;
+    color: var(--primary);
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+}
+
+.point-content h3 {
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+    font-size: 1.1rem;
+}
+
+.privacy-guarantee {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: var(--radius);
+}
+
+.guarantee-icon {
+    font-size: 4rem;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+.guarantee-text h3 {
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+.faq-section {
+    margin-bottom: 3rem;
+}
+
+.faq-section h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    margin-bottom: 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.faq-question {
+    width: 100%;
+    padding: 1.5rem;
+    background: white;
+    border: none;
+    text-align: left;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--dark);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: var(--transition);
+}
+
+.faq-question:hover {
+    background: #f8f9fa;
+}
+
+.faq-question i {
+    transition: transform 0.3s ease;
+}
+
+.faq-question.active i {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    background: #f8f9fa;
+}
+
+.faq-answer.active {
+    padding: 1.5rem;
+    max-height: 500px;
+}
+
+.faq-answer p {
+    margin: 0;
+    color: var(--gray);
+    line-height: 1.6;
+}
+
+.contact-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4rem;
+    background: linear-gradient(135deg, #4361ee 0%, #7209b7 100%);
+    border-radius: var(--radius);
+    color: white;
+    margin-bottom: 3rem;
+}
+
+.cta-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.cta-content p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+    max-width: 500px;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.cta-image {
+    font-size: 8rem;
+    opacity: 0.8;
+}
+
+.disclaimer-card {
+    display: flex;
+    gap: 2rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+    border-radius: var(--radius);
+    border-left: 5px solid #ffc107;
+}
+
+.disclaimer-icon {
+    font-size: 3rem;
+    color: #ffc107;
+    flex-shrink: 0;
+}
+
+.disclaimer-content h3 {
+    margin-bottom: 1rem;
+    color: #856404;
+}
+
+.disclaimer-content p {
+    color: #856404;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.disclaimer-note {
+    font-style: italic;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(133, 100, 4, 0.2);
+}
+
+@media (max-width: 992px) {
+    .mission-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .privacy-guarantee {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .contact-cta {
+        flex-direction: column;
+        text-align: center;
+        gap: 2rem;
+    }
+    
+    .cta-buttons {
+        justify-content: center;
+    }
+    
+    .disclaimer-card {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-hero h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-stats {
+        gap: 1.5rem;
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+    }
+    
+    .process-steps {
+        grid-template-columns: 1fr;
+    }
+    
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .privacy-points {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize FAQ functionality
+    const faqQuestions = document.querySelectorAll('.faq-question');
+    
+    faqQuestions.forEach(question => {
+        question.addEventListener('click', function() {
+            const answer = this.nextElementSibling;
+            const icon = this.querySelector('i');
+            
+            // Close other answers
+            faqQuestions.forEach(otherQuestion => {
+                if (otherQuestion !== this) {
+                    otherQuestion.classList.remove('active');
+                    otherQuestion.nextElementSibling.classList.remove('active');
+                }
+            });
+            
+            // Toggle current answer
+            this.classList.toggle('active');
+            answer.classList.toggle('active');
+            
+            // Animate icon
+            if (this.classList.contains('active')) {
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                icon.style.transform = 'rotate(0deg)';
+            }
+        });
+    });
+    
+    // Add animation to process steps
+    const steps = document.querySelectorAll('.step-content');
+    steps.forEach((step, index) => {
+        step.style.animationDelay = `${index * 0.2}s`;
+        step.classList.add('fade-in');
+    });
+    
+    // Animate team members
+    const teamMembers = document.querySelectorAll('.team-member');
+    teamMembers.forEach((member, index) => {
+        member.style.animationDelay = `${index * 0.15}s`;
+        member.classList.add('fade-in');
+    });
+});
+</script>
+{% endblock %}

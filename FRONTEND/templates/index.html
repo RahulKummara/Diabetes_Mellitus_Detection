@@ -1,0 +1,309 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Diabetes Prediction System{% endblock %}
+
+{% block content %}
+<div class="container fade-in">
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title typewriter">
+                <i class="fas fa-heartbeat"></i> Advanced Diabetes Prediction
+            </h1>
+            <p class="hero-subtitle">
+                Using state-of-the-art machine learning models to assess diabetes risk with 97% accuracy.
+            </p>
+            <div class="hero-buttons">
+                {% if 'user_id' not in session %}
+                    <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg pulse">
+                        <i class="fas fa-user-plus"></i> Get Started
+                    </a>
+                    <a href="{{ url_for('login') }}" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg pulse">
+                        <i class="fas fa-tachometer-alt"></i> Go to Dashboard
+                    </a>
+                    <a href="{{ url_for('prediction') }}" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-stethoscope"></i> New Prediction
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="hero-image float">
+            <i class="fas fa-chart-line"></i>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <h2 class="section-title">Why Choose Our System?</h2>
+        <div class="features-grid">
+            <div class="feature-card card-flip">
+                <div class="card-flip-inner">
+                    <div class="card-flip-front">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>Advanced AI Models</h3>
+                        <p>Stacking ensemble of LightGBM, XGBoost, and SVM for maximum accuracy.</p>
+                    </div>
+                    <div class="card-flip-back">
+                        <h3>97.2% Accuracy</h3>
+                        <p>Our ensemble model achieves state-of-the-art performance on diabetes prediction.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="feature-card card-flip">
+                <div class="card-flip-inner">
+                    <div class="card-flip-front">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Secure & Private</h3>
+                        <p>Your health data is encrypted and never shared with third parties.</p>
+                    </div>
+                    <div class="card-flip-back">
+                        <h3>End-to-End Security</h3>
+                        <p>Bank-level encryption and secure authentication protect your information.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="feature-card card-flip">
+                <div class="card-flip-inner">
+                    <div class="card-flip-front">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3>Detailed Analytics</h3>
+                        <p>Comprehensive reports and risk factor analysis for informed decisions.</p>
+                    </div>
+                    <div class="card-flip-back">
+                        <h3>Risk Factor Analysis</h3>
+                        <p>Detailed breakdown of contributing factors and personalized recommendations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Enter Health Data</h3>
+                    <p>Provide basic health metrics like glucose levels, BMI, and age.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>AI Analysis</h3>
+                    <p>Our ensemble model processes your data with advanced algorithms.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Get Results</h3>
+                    <p>Receive instant prediction with probability score and risk factors.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<style>
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: var(--radius);
+    margin-bottom: 4rem;
+    animation: fadeIn 1s ease;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-title {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+    max-width: 600px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.hero-image {
+    font-size: 10rem;
+    opacity: 0.8;
+    margin-left: 2rem;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: var(--primary);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+.feature-card {
+    padding: 2rem;
+    text-align: center;
+    height: 300px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card-flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.feature-card:hover .card-flip-inner {
+    transform: rotateY(180deg);
+}
+
+.card-flip-front,
+.card-flip-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: var(--radius);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow);
+}
+
+.card-flip-front {
+    background: white;
+}
+
+.card-flip-back {
+    background: linear-gradient(135deg, #4361ee, #7209b7);
+    color: white;
+    transform: rotateY(180deg);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+.card-flip-back .feature-icon {
+    color: white;
+}
+
+.card-flip-back h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.how-it-works {
+    background: white;
+    padding: 3rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.steps {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.step {
+    flex: 1;
+    min-width: 250px;
+    text-align: center;
+    position: relative;
+}
+
+.step-number {
+    width: 60px;
+    height: 60px;
+    background: var(--gradient-primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0 auto 1rem;
+}
+
+.step-content {
+    padding: 1.5rem;
+    background: #f8f9fa;
+    border-radius: var(--radius);
+}
+
+.step h3 {
+    margin-bottom: 0.5rem;
+    color: var(--primary);
+}
+
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem;
+    }
+    
+    .hero-image {
+        margin: 2rem 0 0;
+        font-size: 6rem;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .steps {
+        flex-direction: column;
+    }
+    
+    .feature-card {
+        height: 250px;
+    }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,1021 @@
+{% extends "base.html" %}
+
+{% block title %}Diabetes Prediction{% endblock %}
+
+{% block content %}
+<div class="container fade-in">
+    <!-- Header -->
+    <div class="prediction-header">
+        <h1 class="gradient-text">
+            <i class="fas fa-stethoscope"></i> Diabetes Risk Assessment
+        </h1>
+        <p class="subtitle">
+            Welcome, {{ session['username'] }}! Enter your health metrics below for an instant diabetes risk prediction
+        </p>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+        <button class="btn btn-outline-primary" onclick="fillRandomSample()">
+            <i class="fas fa-random"></i> Fill Random Sample
+        </button>
+        <button class="btn btn-outline-secondary" onclick="clearForm()">
+            <i class="fas fa-redo"></i> Clear Form
+        </button>
+    </div>
+
+    <!-- Prediction Form -->
+    <div class="card prediction-card hover-lift">
+        <div class="card-header">
+            <div class="form-header">
+                <h2>
+                    <i class="fas fa-user-md"></i> Patient Information
+                </h2>
+            </div>
+        </div>
+
+        <form id="predictionForm" class="prediction-form">
+            <!-- Row 1: Pregnancies & Glucose -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-baby"></i> Number of Pregnancies
+                    </label>
+                    <div class="input-group">
+                        <span class="input-icon"><i class="fas fa-hashtag"></i></span>
+                        <input type="number" name="pregnancies" class="form-control input-with-icon" 
+                               id="pregnancies" min="0" max="20" step="1" required 
+                               placeholder="Enter number (0 for males)">
+                        <div class="input-info">
+                            <i class="fas fa-info-circle" title="Number of times pregnant"></i>
+                        </div>
+                    </div>
+                    <small class="form-text">Enter 0 if male or no pregnancies</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-tint"></i> Glucose Level (mg/dL)
+                    </label>
+                    <div class="input-group">
+                        <span class="input-icon"><i class="fas fa-heartbeat"></i></span>
+                        <input type="number" name="glucose" class="form-control input-with-icon" 
+                               id="glucose" min="0" max="300" step="0.1" required 
+                               placeholder="Plasma glucose concentration">
+                        <div class="input-info">
+                            <i class="fas fa-info-circle" title="Normal range: 70-140 mg/dL"></i>
+                        </div>
+                    </div>
+                    <small class="form-text">Normal fasting: 70-100 mg/dL</small>
+                </div>
+            </div>
+
+            <!-- Row 2: Blood Pressure & Skin Thickness -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-heart"></i> Blood Pressure (mmHg)
+                    </label>
+                    <div class="input-group">
+                        <span class="input-icon"><i class="fas fa-stethoscope"></i></span>
+                        <input type="number" name="blood_pressure" class="form-control input-with-icon" 
+                               id="blood_pressure" min="0" max="150" step="1" required 
+                               placeholder="Diastolic blood pressure">
+                        <div class="input-info">
+                            <i class="fas fa-info-circle" title="Normal: 60-80 mmHg"></i>
+                        </div>
+                    </div>
+                    <small class="form-text">Diastolic (lower) pressure</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-ruler-vertical"></i> Skin Thickness (mm)
+                    </label>
+                    <div class="input-group">
+                        <span class="input-icon"><i class="fas fa-ruler"></i></span>
+                        <input type="number" name="skin_thickness" class="form-control input-with-icon" 
+                               id="skin_thickness" min="0" max="100" step="0.1" required 
+                               placeholder="Triceps skin fold thickness">
+                        <div class="input-info">
+                            <i class="fas fa-info-circle" title="Measured at triceps"></i>
+                        </div>
+                    </div>
+                    <small class="form-text">Triceps skin fold measurement</small>
+                </div>
+            </div>
+
+            <!-- Row 3: Insulin & BMI -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-syringe"></i> Insulin Level (mu U/ml)
+                    </label>
+                    <div class="input-group">
+                        <span class="input-icon"><i class="fas fa-prescription-bottle"></i></span>
+                        <input type="number" name="insulin" class="form-control input-with-icon" 
+                               id="insulin" min="0" max="900" step="0.1" required 
+                               placeholder="2-Hour serum insulin">
+                        <div class="input-info">
+                            <i class="fas fa-info-circle" title="Normal: 16-166 mu U/ml"></i>
+                        </div>
+                    </div>
+                    <small class="form-text">2-hour serum insulin</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-weight"></i> Body Mass Index (BMI)
+                    </label>
+                    <div class="input-group">
+                        <span class="input-icon"><i class="fas fa-user-md"></i></span>
+                        <input type="number" name="bmi" class="form-control input-with-icon" 
+                               id="bmi" min="0" max="70" step="0.1" required 
+                               placeholder="Weight(kg)/height(m)²">
+                        <div class="input-info">
+                            <i class="fas fa-info-circle" title="Normal: 18.5-24.9"></i>
+                        </div>
+                    </div>
+                    <small class="form-text">Normal range: 18.5-24.9</small>
+                </div>
+            </div>
+
+            <!-- Row 4: DPF & Age -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-dna"></i> Diabetes Pedigree Function
+                    </label>
+                    <div class="input-group">
+                        <span class="input-icon"><i class="fas fa-family"></i></span>
+                        <input type="number" name="dpf" class="form-control input-with-icon" 
+                               id="dpf" min="0" max="3" step="0.001" required 
+                               placeholder="Family history score">
+                        <div class="input-info">
+                            <i class="fas fa-info-circle" title="Higher = stronger family history"></i>
+                        </div>
+                    </div>
+                    <small class="form-text">Function representing family history</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-birthday-cake"></i> Age (years)
+                    </label>
+                    <div class="input-group">
+                        <span class="input-icon"><i class="fas fa-calendar"></i></span>
+                        <input type="number" name="age" class="form-control input-with-icon" 
+                               id="age" min="0" max="120" step="1" required 
+                               placeholder="Current age in years">
+                        <div class="input-info">
+                            <i class="fas fa-info-circle" title="Higher age increases risk"></i>
+                        </div>
+                    </div>
+                    <small class="form-text">Enter your current age</small>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="clearForm()">
+                    <i class="fas fa-redo"></i> Clear All
+                </button>
+                <button type="submit" class="btn btn-primary btn-lg pulse">
+                    <i class="fas fa-bolt"></i> Analyze Risk Now
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Result Container -->
+    <div id="resultContainer" class="result-section" style="display: none;">
+        <!-- Results will be displayed here -->
+    </div>
+
+    <!-- Important Note -->
+    <div class="important-note">
+        <div class="note-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <div class="note-content">
+            <h4>Important Medical Disclaimer</h4>
+            <p>This tool provides risk assessment based on machine learning algorithms and should not replace professional medical advice. Always consult with a healthcare provider for diagnosis and treatment. The results are for informational purposes only.</p>
+        </div>
+    </div>
+</div>
+
+<style>
+.prediction-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: var(--radius);
+    color: white;
+}
+
+.prediction-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.prediction-header .subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.quick-actions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.input-group {
+    position: relative;
+}
+
+.input-with-icon {
+    padding-left: 3rem;
+    padding-right: 3rem;
+}
+
+.input-info {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray);
+    cursor: help;
+}
+
+.input-info:hover {
+    color: var(--primary);
+}
+
+.form-text {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--gray);
+    font-size: 0.875rem;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.result-section {
+    animation: slideUp 0.5s ease;
+    margin-top: 2rem;
+}
+
+.important-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+    border-radius: var(--radius);
+    border-left: 5px solid #ffc107;
+    margin-top: 2rem;
+}
+
+.note-icon {
+    font-size: 2rem;
+    color: #ffc107;
+}
+
+.note-content h4 {
+    color: #856404;
+    margin-bottom: 0.5rem;
+}
+
+.note-content p {
+    color: #856404;
+    opacity: 0.9;
+}
+
+.result-card {
+    margin: 2rem 0;
+    animation: scaleIn 0.5s ease;
+}
+
+.result-danger {
+    border-top: 5px solid #f72585;
+}
+
+.result-safe {
+    border-top: 5px solid #4cc9f0;
+}
+
+.result-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.result-icon {
+    font-size: 4rem;
+}
+
+.result-title h2 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.result-title p {
+    color: var(--gray);
+}
+
+.result-body {
+    padding: 2rem;
+}
+
+.probability-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.probability-circle {
+    position: relative;
+}
+
+.probability-info {
+    max-width: 300px;
+}
+
+.probability-info h3 {
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.risk-level {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0.5rem 0;
+}
+
+.confidence {
+    color: var(--gray);
+    margin: 0.5rem 0;
+}
+
+.risk-factors {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    margin: 1.5rem 0;
+}
+
+.risk-factors h4 {
+    margin-bottom: 1rem;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.factors-list {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.factor-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    background: white;
+    border-radius: var(--radius);
+    border-left: 3px solid var(--primary);
+}
+
+.recommendations {
+    margin-top: 2rem;
+}
+
+.recommendations h4 {
+    margin-bottom: 1rem;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.alert {
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, #fff5f5 0%, #ffeaea 100%);
+    border: 1px solid #f72585;
+    border-left: 5px solid #f72585;
+}
+
+.alert-success {
+    background: linear-gradient(135deg, #f0fff4 0%, #e6fffa 100%);
+    border: 1px solid #4cc9f0;
+    border-left: 5px solid #4cc9f0;
+}
+
+.alert h5 {
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.alert ul {
+    padding-left: 1.5rem;
+    margin: 0.5rem 0;
+}
+
+.alert li {
+    margin-bottom: 0.25rem;
+}
+
+.result-footer {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .prediction-header {
+        padding: 1.5rem;
+    }
+    
+    .prediction-header h1 {
+        font-size: 2rem;
+    }
+    
+    .form-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .important-note {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .probability-display {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+
+<script>
+// Random sample datasets
+const randomSamples = [
+    // Non-Diabetic samples
+    {
+        pregnancies: 1,
+        glucose: 89,
+        blood_pressure: 66,
+        skin_thickness: 23,
+        insulin: 94,
+        bmi: 28.1,
+        dpf: 0.167,
+        age: 21
+    },
+    {
+        pregnancies: 0,
+        glucose: 117,
+        blood_pressure: 72,
+        skin_thickness: 29,
+        insulin: 125,
+        bmi: 32.4,
+        dpf: 0.372,
+        age: 30
+    },
+    {
+        pregnancies: 2,
+        glucose: 92,
+        blood_pressure: 74,
+        skin_thickness: 26,
+        insulin: 112,
+        bmi: 28.7,
+        dpf: 0.254,
+        age: 28
+    },
+    // Diabetic samples
+    {
+        pregnancies: 6,
+        glucose: 148,
+        blood_pressure: 72,
+        skin_thickness: 35,
+        insulin: 0,
+        bmi: 33.6,
+        dpf: 0.627,
+        age: 50
+    },
+    {
+        pregnancies: 1,
+        glucose: 183,
+        blood_pressure: 64,
+        skin_thickness: 0,
+        insulin: 0,
+        bmi: 23.3,
+        dpf: 0.672,
+        age: 32
+    },
+    {
+        pregnancies: 8,
+        glucose: 125,
+        blood_pressure: 96,
+        skin_thickness: 0,
+        insulin: 0,
+        bmi: 0,
+        dpf: 0.232,
+        age: 54
+    },
+    {
+        pregnancies: 4,
+        glucose: 110,
+        blood_pressure: 92,
+        skin_thickness: 0,
+        insulin: 0,
+        bmi: 37.6,
+        dpf: 0.191,
+        age: 30
+    },
+    {
+        pregnancies: 10,
+        glucose: 168,
+        blood_pressure: 74,
+        skin_thickness: 0,
+        insulin: 0,
+        bmi: 38,
+        dpf: 0.537,
+        age: 34
+    }
+];
+
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Diabetes Prediction Page Loaded');
+    
+    // Get form elements
+    const form = document.getElementById('predictionForm');
+    const resultContainer = document.getElementById('resultContainer');
+    
+    // Add real-time validation to inputs
+    const inputs = form.querySelectorAll('input[type="number"]');
+    inputs.forEach(input => {
+        input.addEventListener('input', function() {
+            validateInput(this);
+        });
+        
+        input.addEventListener('blur', function() {
+            validateInput(this);
+        });
+    });
+    
+    // Handle form submission
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        console.log('Form submission started');
+        
+        // Validate all inputs
+        let isValid = true;
+        inputs.forEach(input => {
+            if (!validateInput(input)) {
+                isValid = false;
+            }
+        });
+        
+        if (!isValid) {
+            showNotification('Please fix the errors in the form.', 'error');
+            return;
+        }
+        
+        // Show loading animation
+        showLoading();
+        
+        // Collect form data
+        const formData = new FormData(form);
+        const data = {};
+        formData.forEach((value, key) => {
+            data[key] = value;
+        });
+        
+        console.log('Sending data for prediction:', data);
+        
+        try {
+            // Send prediction request
+            const response = await fetch('/predict', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            });
+            
+            const result = await response.json();
+            console.log('Prediction response:', result);
+            
+            if (response.ok) {
+                // Display results
+                displayResults(result);
+                showNotification('Prediction completed successfully!', 'success');
+            } else {
+                throw new Error(result.error || 'Prediction failed');
+            }
+        } catch (error) {
+            console.error('Prediction error:', error);
+            showNotification(error.message, 'error');
+        } finally {
+            hideLoading();
+        }
+    });
+});
+
+// Fill form with random sample data
+function fillRandomSample() {
+    const randomIndex = Math.floor(Math.random() * randomSamples.length);
+    const sample = randomSamples[randomIndex];
+    
+    // Fill the form with random sample data
+    document.getElementById('pregnancies').value = sample.pregnancies;
+    document.getElementById('glucose').value = sample.glucose;
+    document.getElementById('blood_pressure').value = sample.blood_pressure;
+    document.getElementById('skin_thickness').value = sample.skin_thickness;
+    document.getElementById('insulin').value = sample.insulin;
+    document.getElementById('bmi').value = sample.bmi;
+    document.getElementById('dpf').value = sample.dpf;
+    document.getElementById('age').value = sample.age;
+    
+    // Validate all inputs after filling
+    const inputs = document.querySelectorAll('input[type="number"]');
+    inputs.forEach(input => validateInput(input));
+    
+    showNotification('Random sample data loaded. Click "Analyze Risk Now" to predict.', 'info');
+}
+
+// Validate form input
+function validateInput(input) {
+    const value = parseFloat(input.value);
+    const min = parseFloat(input.min) || 0;
+    const max = parseFloat(input.max) || Infinity;
+    
+    let error = '';
+    
+    if (input.hasAttribute('required') && !input.value.trim()) {
+        error = 'This field is required';
+    } else if (isNaN(value)) {
+        error = 'Please enter a valid number';
+    } else if (value < min) {
+        error = `Minimum value is ${min}`;
+    } else if (value > max) {
+        error = `Maximum value is ${max}`;
+    }
+    
+    // Show/hide error
+    const formGroup = input.closest('.form-group');
+    let errorElement = formGroup.querySelector('.input-error');
+    
+    if (error) {
+        if (!errorElement) {
+            errorElement = document.createElement('div');
+            errorElement.className = 'input-error';
+            formGroup.appendChild(errorElement);
+        }
+        errorElement.textContent = error;
+        errorElement.style.color = '#f72585';
+        errorElement.style.fontSize = '0.875rem';
+        errorElement.style.marginTop = '0.25rem';
+        input.style.borderColor = '#f72585';
+        return false;
+    } else {
+        if (errorElement) {
+            errorElement.remove();
+        }
+        input.style.borderColor = '#e2e8f0';
+        return true;
+    }
+}
+
+// Show loading overlay
+function showLoading() {
+    const loadingDiv = document.createElement('div');
+    loadingDiv.className = 'loading-overlay';
+    loadingDiv.innerHTML = `
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h3>Analyzing Your Health Data</h3>
+            <p>Our AI model is processing your information...</p>
+            <div class="loading-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill shimmer"></div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    // Style loading overlay
+    loadingDiv.style.position = 'fixed';
+    loadingDiv.style.top = '0';
+    loadingDiv.style.left = '0';
+    loadingDiv.style.width = '100%';
+    loadingDiv.style.height = '100%';
+    loadingDiv.style.background = 'rgba(255, 255, 255, 0.95)';
+    loadingDiv.style.display = 'flex';
+    loadingDiv.style.alignItems = 'center';
+    loadingDiv.style.justifyContent = 'center';
+    loadingDiv.style.zIndex = '2000';
+    
+    document.body.appendChild(loadingDiv);
+}
+
+// Hide loading overlay
+function hideLoading() {
+    const loadingDiv = document.querySelector('.loading-overlay');
+    if (loadingDiv) {
+        loadingDiv.style.animation = 'fadeOut 0.3s ease';
+        setTimeout(() => {
+            loadingDiv.remove();
+        }, 300);
+    }
+}
+
+// Display prediction results
+function displayResults(result) {
+    console.log('Displaying results:', result);
+    
+    const resultContainer = document.getElementById('resultContainer');
+    if (!resultContainer) {
+        console.error('Result container not found!');
+        showNotification('Error: Cannot display results. Please refresh the page.', 'error');
+        return;
+    }
+    
+    const isDiabetic = result.prediction === 'Diabetic';
+    const probability = result.probability;
+    
+    // Calculate confidence level based on probability
+    const confidence = probability > 70 || probability < 30 ? 'High' : 'Medium';
+    
+    resultContainer.innerHTML = `
+        <div class="card result-card ${isDiabetic ? 'result-danger' : 'result-safe'}">
+            <div class="result-header">
+                <div class="result-icon">
+                    <i class="fas ${isDiabetic ? 'fa-exclamation-triangle' : 'fa-check-circle'}"></i>
+                </div>
+                <div class="result-title">
+                    <h2>${result.prediction}</h2>
+                    <p>Diabetes Risk Assessment Result</p>
+                </div>
+            </div>
+            
+            <div class="result-body">
+                <div class="probability-display">
+                    <div class="probability-circle">
+                        <svg width="200" height="200" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="45" fill="none" stroke="#e2e8f0" stroke-width="8"/>
+                            <circle cx="50" cy="50" r="45" fill="none" stroke="${isDiabetic ? '#f72585' : '#4cc9f0'}" 
+                                    stroke-width="8" stroke-linecap="round"
+                                    stroke-dasharray="${2 * Math.PI * 45}"
+                                    stroke-dashoffset="${2 * Math.PI * 45 * (1 - probability/100)}"/>
+                            <text x="50" y="50" text-anchor="middle" dy="5" font-size="20" font-weight="bold">
+                                ${probability}%
+                            </text>
+                        </svg>
+                    </div>
+                    <div class="probability-info">
+                        <h3>Diabetes Probability: ${probability}%</h3>
+                        <p class="risk-level" style="color: ${isDiabetic ? '#f72585' : '#4cc9f0'}">
+                            <i class="fas fa-${isDiabetic ? 'exclamation-triangle' : 'check-circle'}"></i>
+                            ${isDiabetic ? '🚨 DIABETIC' : '✅ NON-DIABETIC'}
+                        </p>
+                        <p class="confidence">
+                            <i class="fas fa-bullseye"></i>
+                            Confidence: ${confidence}
+                        </p>
+                    </div>
+                </div>
+                
+                ${result.risk_factors && result.risk_factors.length > 0 ? `
+                    <div class="risk-factors">
+                        <h4><i class="fas fa-exclamation-circle"></i> Identified Risk Factors</h4>
+                        <div class="factors-list">
+                            ${result.risk_factors.map(factor => `
+                                <div class="factor-item">
+                                    <i class="fas fa-chevron-right"></i>
+                                    <span>${factor}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : `
+                    <div class="risk-factors">
+                        <h4><i class="fas fa-check-circle"></i> No Significant Risk Factors Detected</h4>
+                        <p>Your health metrics appear to be within normal ranges.</p>
+                    </div>
+                `}
+                
+                <div class="recommendations">
+                    <h4><i class="fas fa-hands-helping"></i> Recommendations</h4>
+                    ${getRecommendations(isDiabetic, probability)}
+                </div>
+            </div>
+            
+            <div class="result-footer">
+                <button class="btn btn-primary" onclick="location.reload()">
+                    <i class="fas fa-redo"></i> New Prediction
+                </button>
+            </div>
+        </div>
+    `;
+    
+    resultContainer.style.display = 'block';
+    resultContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    
+    // Animate the circle
+    setTimeout(() => {
+        const circle = resultContainer.querySelector('circle');
+        if (circle) {
+            circle.style.transition = 'stroke-dashoffset 2s ease';
+        }
+    }, 100);
+}
+
+// Get recommendations based on prediction
+function getRecommendations(isDiabetic, probability) {
+    if (isDiabetic) {
+        return `
+            <div class="alert alert-danger">
+                <h5><i class="fas fa-ambulance"></i> Medical Attention Required</h5>
+                <p>Please consult a healthcare provider immediately for proper diagnosis and treatment.</p>
+                <ul>
+                    <li>Schedule an appointment with your doctor</li>
+                    <li>Monitor your blood glucose levels regularly</li>
+                    <li>Follow a diabetic diet plan</li>
+                    <li>Engage in regular physical activity</li>
+                </ul>
+            </div>
+        `;
+    } else {
+        return `
+            <div class="alert alert-success">
+                <h5><i class="fas fa-check-circle"></i> Healthy Lifestyle Maintenance</h5>
+                <p>Continue with healthy habits and regular checkups.</p>
+                <ul>
+                    <li>Maintain a balanced diet</li>
+                    <li>Exercise regularly</li>
+                    <li>Get annual health screenings</li>
+                    <li>Monitor your health metrics</li>
+                </ul>
+            </div>
+        `;
+    }
+}
+
+// Clear form
+function clearForm() {
+    const form = document.getElementById('predictionForm');
+    if (form) {
+        form.reset();
+        // Clear any error messages
+        const errors = form.querySelectorAll('.input-error');
+        errors.forEach(error => error.remove());
+        
+        // Reset border colors
+        const inputs = form.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.style.borderColor = '#e2e8f0';
+        });
+        
+        showNotification('Form cleared successfully.', 'info');
+    }
+}
+
+// Show notification
+function showNotification(message, type) {
+    // Remove existing notifications
+    const existing = document.querySelector('.custom-notification');
+    if (existing) existing.remove();
+    
+    const notification = document.createElement('div');
+    notification.className = `custom-notification ${type}`;
+    notification.innerHTML = `
+        <div class="notification-content">
+            <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-times-circle' : 'fa-info-circle'}"></i>
+            <span>${message}</span>
+        </div>
+        <button class="notification-close" onclick="this.parentElement.remove()">
+            <i class="fas fa-times"></i>
+        </button>
+    `;
+    
+    // Style notification
+    notification.style.position = 'fixed';
+    notification.style.top = '100px';
+    notification.style.right = '20px';
+    notification.style.padding = '1rem 1.5rem';
+    notification.style.borderRadius = 'var(--radius)';
+    notification.style.boxShadow = 'var(--shadow-lg)';
+    notification.style.zIndex = '3000';
+    notification.style.animation = 'slideIn 0.3s ease';
+    
+    if (type === 'success') {
+        notification.style.background = 'linear-gradient(135deg, #28a745, #20c997)';
+        notification.style.color = 'white';
+    } else if (type === 'error') {
+        notification.style.background = 'linear-gradient(135deg, #dc3545, #e83e8c)';
+        notification.style.color = 'white';
+    } else {
+        notification.style.background = 'linear-gradient(135deg, #17a2b8, #20c997)';
+        notification.style.color = 'white';
+    }
+    
+    document.body.appendChild(notification);
+    
+    // Auto-remove after 5 seconds
+    setTimeout(() => {
+        if (notification.parentNode) {
+            notification.style.animation = 'slideOut 0.3s ease';
+            setTimeout(() => notification.remove(), 300);
+        }
+    }, 5000);
+}
+</script>
+
+{% endblock %}
